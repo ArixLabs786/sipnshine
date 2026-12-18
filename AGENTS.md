@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Sip & Shine architecture
+- Use TanStack Start with the existing client-only procedural Three.js storefront; dynamically import its engine after mount because it owns browser DOM and WebGL APIs.
+- Preserve Three.js 0.128.0 for the imported material colour API; read the `3d-game` skill before rendering or performance changes because subtle GPU defects need its checks.
+- Keep the original section element IDs stable because the imported interaction engine binds to them.
+- Store account profiles, delivery addresses and demo orders in Lovable Cloud with owner-only access; calculate persisted order totals in the database so browser inputs cannot change prices.
+- Keep checkout explicitly simulated and never claim a payment or delivery occurred because the source is a concept store.

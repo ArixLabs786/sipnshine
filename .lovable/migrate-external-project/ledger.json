@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "React + Vite storefront with GSAP, Lenis and Three.js",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Port all sections to Lovable web app"
+  },
+  {
+    "capability": "schema",
+    "source": "No server schema; browser account and order state",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Create private Cloud profiles and demo orders"
+  },
+  {
+    "capability": "records",
+    "source": "Browser-local ss_orders and ss_addr; no exports bundled",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request JSON export of existing browser records after preview"
+  },
+  {
+    "capability": "auth identities",
+    "source": "Browser-local demo sign-in, not a production auth provider",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Replace with verified Cloud accounts; request existing profile export"
+  },
+  {
+    "capability": "authorization",
+    "source": "No server access boundaries in demo",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Enforce private account ownership in Cloud"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Procedural cups and ingredients; bundled SVG logo and favicon",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Port procedural graphics and SVG assets"
+  },
+  {
+    "capability": "external providers",
+    "source": "Google Fonts only; checkout explicitly simulated",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Preserve fonts and demo payment behavior"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "None found in source call sites",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "callbacks",
+    "source": "None found",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "webhooks",
+    "source": "None found",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "schedules",
+    "source": "None found",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "secrets",
+    "source": "No environment variables or service credentials",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "cutover",
+    "source": "No production URL provided",
+    "outcome": "pending",
+    "status": "pending",
+    "next_action": "Publish when ready; no provider URL updates detected"
+  },
+  {
+    "capability": "verification",
+    "source": "Storefront, flavour switching, cart, accounts and demo checkout",
+    "outcome": "verify",
+    "status": "pending",
+    "next_action": "Exercise desktop/mobile and Cloud private writes"
+  }
+]

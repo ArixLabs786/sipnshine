@@ -1,0 +1,8 @@
+# Migration tasks
+
+- [x] Inspect archive and preserve all storefront sections, graphics, fonts, sizes and cart interactions.
+- [x] Create private Lovable Cloud account and demo-order storage.
+- [ ] Verify storefront, account editing, private access and demo checkout in the running app.
+- [ ] Import existing browser profiles, addresses and orders — waiting for the user's JSON exports.
+- [ ] Verify an imported user's email confirmation and new password setup — waiting for existing profiles and user participation.
+- [ ] Publish and check the published experience — waiting for the user's publishing decision.

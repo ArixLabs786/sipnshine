@@ -1,23 +1,63 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from 'react';
+import Background from '@/components/Background';
+import Navbar from '@/components/Navbar';
+import Hero from '@/components/Hero';
+import MeetSection from '@/components/MeetSection';
+import InsideSection from '@/components/InsideSection';
+import PourSection from '@/components/PourSection';
+import MenuSection from '@/components/MenuSection';
+import ShopSection from '@/components/ShopSection';
+import FinaleSection from '@/components/FinaleSection';
+import Footer from '@/components/Footer';
+import CartBackdrop from '@/components/CartBackdrop';
+import SizePopup from '@/components/SizePopup';
+import AccountModal from '@/components/AccountModal';
+import CartDrawer from '@/components/CartDrawer';
+import CartBar from '@/components/CartBar';
+import Cursor from '@/components/Cursor';
+import { createFileRoute } from '@tanstack/react-router';
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute('/')({
+  ssr: false,
+  head: () => ({ meta: [
+    { title: 'Sip & Shine — Find your next sip' },
+    { name: 'description', content: 'Explore six signature drinks in an immersive 3D experience. Pick your flavour, choose your size and try our concept-store checkout.' },
+    { property: 'og:title', content: 'Sip & Shine — Find your next sip' },
+    { property: 'og:description', content: 'Six colourful drinks. Real ingredients. A little everyday magic. Explore the Sip & Shine concept store.' },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  useEffect(() => {
+    let mounted = true;
+    import('@/lib/engine').then(({ initSite }) => { if (mounted) initSite(); });
+    return () => { mounted = false; };
+  }, []);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Background />
+      <Navbar />
+      <main>
+        <Hero />
+        <MeetSection />
+        <InsideSection />
+        <PourSection />
+        <MenuSection />
+        <ShopSection />
+        <FinaleSection />
+      </main>
+      <Footer />
+      <CartBackdrop />
+      <SizePopup />
+      <AccountModal />
+      <CartDrawer />
+      <CartBar />
+      <Cursor />
+    </>
   );
 }
+
