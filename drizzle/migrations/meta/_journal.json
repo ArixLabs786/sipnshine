@@ -8,6 +8,13 @@
       "when": 1797572666558,
       "tag": "0000_sip_accounts_and_demo_orders",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797573083437,
+      "tag": "0001_validate_demo_checkout_inputs",
+      "breakpoints": true
     }
   ]
 }

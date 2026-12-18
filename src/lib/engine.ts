@@ -559,7 +559,7 @@ function setShopSize(instant){const z=SIZES[st.size];$('#sMl').textContent=z.ml+
  if(window.gsap&&!RM&&!instant){gsap.to('#sImg',{scale:z.k,duration:.9,ease:'elastic.out(1,.55)'});gsap.fromTo('#sMl',{scale:.7,rotationX:-80,transformPerspective:500},{scale:1,rotationX:0,duration:.6,ease:'back.out(2)'})}
  else $('#sImg').style.transform=`scale(${z.k})`}
 $('#qm').onclick=()=>{st.qty=Math.max(1,st.qty-1);updTotal()};$('#qp').onclick=()=>{st.qty=Math.min(20,st.qty+1);updTotal()};
-function addCart(f,s,q,from){const ex=st.cart.find(x=>x.f===f&&x.s===s);ex?ex.q+=q:st.cart.push({f,s,q});st.last=f;renderCart(true);fly(f,from)}
+function addCart(f,s,q,from){const ex=st.cart.find(x=>x.f===f&&x.s===s);ex?ex.q=Math.min(99,ex.q+q):st.cart.push({f,s,q:Math.min(99,q)});st.last=f;renderCart(true);fly(f,from)}
 $('#hAdd').onclick=e=>openSizePop(cur,e.currentTarget);
 $('#sAdd').onclick=e=>addCart(cur,st.size,st.qty,e.currentTarget);
 function fly(f,from){
@@ -612,7 +612,7 @@ function renderCart(added){
  $('#cNote').textContent='';
  renderBar(added);
 }
-$('#cItems').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm!=null)st.cart.splice(+b.dataset.rm,1);else{const x=st.cart[+b.dataset.k];x.q+=+b.dataset.d;if(x.q<1)st.cart.splice(+b.dataset.k,1)}renderCart()});
+$('#cItems').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm!=null)st.cart.splice(+b.dataset.rm,1);else{const x=st.cart[+b.dataset.k];x.q=Math.min(99,x.q+ +b.dataset.d);if(x.q<1)st.cart.splice(+b.dataset.k,1)}renderCart()});
 let lastFocus=null;
 function openCart(){lastFocus=document.activeElement;lenis?.stop();root.style.overflow='hidden';$('#cbar').classList.add('off');$('#cart').classList.add('open');$('#scrim').classList.add('open');$('#cart').setAttribute('aria-hidden','false');$('#closeCart').focus()}
 function closeCart(){if(!$('#cart').classList.contains('open'))return;lenis?.start();root.style.overflow='';if(barOn)$('#cbar').classList.remove('off');$('#cart').classList.remove('open');$('#scrim').classList.remove('open');$('#cart').setAttribute('aria-hidden','true');lastFocus?.focus?.()}
@@ -633,7 +633,11 @@ async function refreshAccount(){
  acct.user=data?.user||null;acct.orders=data?.orders||[];savedAddress=data?.address||null;renderProfile();
  }catch(e){toast('Your account could not load. Please try again.');throw e}
 }
-supabase.auth.onAuthStateChange(()=>{setTimeout(()=>refreshAccount().catch(()=>{}),0)});
+supabase.auth.onAuthStateChange((event)=>{
+ if(!['SIGNED_IN','SIGNED_OUT','USER_UPDATED'].includes(event))return;
+ if(event==='SIGNED_OUT'){accountRevision++;acct.user=null;acct.orders=[];savedAddress=null;co={step:0,addr:null,pay:null};closeMenu();if(!$('#modal').hidden)closeModal();renderProfile();return}
+ setTimeout(()=>refreshAccount().catch(()=>{}),0);
+});
 refreshAccount().catch(()=>{});
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const initials=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';

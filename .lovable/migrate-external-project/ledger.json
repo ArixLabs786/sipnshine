@@ -3,15 +3,17 @@
     "capability": "code",
     "source": "React + Vite storefront with GSAP, Lenis and Three.js",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Port all sections to Lovable web app"
+    "status": "verified",
+    "next_action": null,
+    "evidence": "All source sections ported; desktop/mobile flavour switching, size popup, cart, and account gating exercised; pricing and routing tests pass"
   },
   {
     "capability": "schema",
     "source": "No server schema; browser account and order state",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Create private Cloud profiles and demo orders"
+    "status": "verified",
+    "next_action": null,
+    "evidence": "Private profiles, orders and migration identity mapping created; owner policies and empty record counts inspected"
   },
   {
     "capability": "records",
@@ -24,29 +26,33 @@
     "capability": "auth identities",
     "source": "Browser-local demo sign-in, not a production auth provider",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Replace with verified Cloud accounts; request existing profile export"
+    "status": "implemented, verification pending",
+    "next_action": "User must sign up and verify email in preview; temporary test-account creation was declined. Imported identity linking awaits sanitized exports and unambiguous ownership.",
+    "evidence": "Email/password with required email verification replaces demo login; source identity exports absent"
   },
   {
     "capability": "authorization",
     "source": "No server access boundaries in demo",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Enforce private account ownership in Cloud"
+    "status": "implemented, verification pending",
+    "next_action": "Verify private writes and cross-user isolation after user signs in; no test account authorized",
+    "evidence": "Owner-only profile/order policies inspected; order RPC checks verified identity and computes totals"
   },
   {
     "capability": "uploaded file bytes",
     "source": "Procedural cups and ingredients; bundled SVG logo and favicon",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Port procedural graphics and SVG assets"
+    "status": "verified",
+    "next_action": null,
+    "evidence": "Original procedural cups and ingredients rendered in browser; source favicon retained"
   },
   {
     "capability": "external providers",
     "source": "Google Fonts only; checkout explicitly simulated",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Preserve fonts and demo payment behavior"
+    "status": "verified",
+    "next_action": null,
+    "evidence": "Original Google Fonts and simulated payment options retained; no real payment provider in source"
   },
   {
     "capability": "public endpoints",
@@ -94,7 +100,8 @@
     "capability": "verification",
     "source": "Storefront, flavour switching, cart, accounts and demo checkout",
     "outcome": "verify",
-    "status": "pending",
-    "next_action": "Exercise desktop/mobile and Cloud private writes"
+    "status": "partial",
+    "next_action": "Account updates, saved address, demo order persistence, imported-user email flow and cross-user isolation need a signed-in account; test account declined",
+    "evidence": "Build clean; 4 unit/routing tests pass; desktop/mobile storefront, flavour switching, cart total, signup and checkout gating pass"
   }
 ]
