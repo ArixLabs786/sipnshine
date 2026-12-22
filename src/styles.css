@@ -1559,7 +1559,7 @@ footer nav {
 @media (max-width: 820px) {
   .fin-top {
     flex-direction: column;
-    gap: 0;
+    gap: 12px;
   }
   .finale {
     padding-top: 90px;
