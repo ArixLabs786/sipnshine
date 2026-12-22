@@ -151,9 +151,10 @@ nav.top.hide{transform:translateY(-110%)}
 .cards-head .sec-h{font-size:clamp(56px,10vw,150px);margin:0}
 .cards-head p{max-width:34ch;margin:0;font-size:17px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card{position:relative;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:var(--c);color:var(--k);cursor:pointer;isolation:isolate;transition:transform .6s var(--ease),box-shadow .6s;box-shadow:0 24px 50px -30px var(--c2)}
+.card{position:relative;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:var(--c);color:var(--k);cursor:pointer;isolation:isolate;transform:none;transition:transform .6s var(--ease),box-shadow .6s;box-shadow:0 24px 50px -30px var(--c2)}
 .card::after{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 55% at 50% 38%,rgba(255,255,255,.28),transparent 70%),linear-gradient(180deg,transparent 55%,var(--c2))}
 .card:hover{box-shadow:0 40px 70px -30px var(--c2)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.card:hover{transform:var(--card-tilt,none)}}
 .card-m{position:relative;aspect-ratio:1/.92;display:grid;place-items:center;padding:4% 3% 0}
 .card-w{position:absolute;z-index:-1;top:9%;left:50%;transform:translateX(-50%);font:400 clamp(72px,8.6vw,138px)/.82 var(--fd);color:rgba(255,255,255,.26);white-space:nowrap;letter-spacing:-.01em;transition:transform 1s var(--ease)}
 .card:hover .card-w{transform:translateX(-56%)}

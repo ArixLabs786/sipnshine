@@ -528,7 +528,18 @@ hero.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math
 /* cards */
 $('#cards').addEventListener('click',e=>{const ad=e.target.closest('[data-add]');if(ad){openSizePop(+ad.dataset.add,ad);return}const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i;scrollToEl('#hero',()=>go(i))});
 
-if(FINE&&!RM)$$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1000px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-8px)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+if(FINE&&!RM)$$('.card').forEach(c=>{
+ const reset=()=>c.style.removeProperty('--card-tilt');
+ c.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||!c.matches(':hover'))return;
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.setProperty('--card-tilt',`perspective(1000px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-8px)`);
+ });
+ c.addEventListener('pointerleave',reset);
+ c.addEventListener('pointercancel',reset);
+ addEventListener('blur',reset);
+ addEventListener('scroll',reset,{passive:true});
+});
 
 /* shop + cart */
 const unit=()=>F[cur].price+SIZES[st.size].add;
