@@ -23,7 +23,6 @@ const Hero = () => (
         <div className="sel" id="sel" role="group" aria-label="Flavours"></div>
         <button className="arrow mag" id="next" aria-label="Next flavour">→</button>
       </div>
-      <p className="hint">Drag, swipe or press ← → <i></i></p>
       <p className="sr" aria-live="polite" id="live"></p>
     </section>
   </>
