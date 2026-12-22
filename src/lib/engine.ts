@@ -539,7 +539,6 @@ if(FINE)$$('.card').forEach(c=>{
  c.addEventListener('pointerleave',reset);
  c.addEventListener('pointercancel',reset);
  addEventListener('blur',reset);
- addEventListener('scroll',reset,{passive:true});
 });
 
 /* shop + cart */
