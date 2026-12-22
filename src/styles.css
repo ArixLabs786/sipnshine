@@ -2250,8 +2250,9 @@ footer nav {
 }
 #spImg {
   position: absolute;
-  left: 50%;
-  translate: -50% 0;
+  left: -100%;
+  right: -100%;
+  margin: 0 auto;
   bottom: -13%;
   height: 140%;
   width: auto;
