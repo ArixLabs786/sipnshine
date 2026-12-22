@@ -383,10 +383,10 @@ const secIds=['hero','meet','inside','pour','flavours','shop','finale'];
 const secs=secIds.map(id=>[id,document.getElementById(id)]);
 function getMode(){const c=innerHeight/2;for(const[id,el]of secs){const r=el.getBoundingClientRect();if(r.top<=c&&r.bottom>=c)return id}return 'finale'}
 const cp={x:0,y:-.35,s:.85,ry:0,rz:0,fill:1,cream:1,lid:1};
-const finTop=$('.fin-top'),finShine=$('.fin-bot .shine');
+const meetText=$('#meet .st-text'),finTop=$('.fin-top'),finShine=$('.fin-bot .shine');
 function target(m){
  const mob=innerWidth<820;let x=0,y=mob?-.45:-.4,s=mob?.58:.82,ry=0,rz=0,fill=1,cream=1,lid=1;
- if(m==='meet'){const p=P.meet;if(mob){y=-1.05;s=.5}else{x=VW*.42*sm(0,.45,p);y=-.3;s=lerp(.82,.98,sm(0,1,p))}ry=p*Math.PI*1.5;rz=-.22*Math.sin(p*Math.PI)}
+ if(m==='meet'){const p=P.meet;if(mob){const sr=secs.find(e=>e[0]==='meet')[1].getBoundingClientRect(),tb=clamp((meetText.getBoundingClientRect().bottom-sr.top+10)/innerHeight,0,.8),cy=(tb+1)/2;s=clamp((1-tb)*.88*2*VH/4.7,.2,.5);y=(1-2*cy)*VH-.72*s}else{x=VW*.42*sm(0,.45,p);y=-.3;s=lerp(.82,.98,sm(0,1,p))}ry=p*Math.PI*1.5;rz=-.22*Math.sin(p*Math.PI)}
  else if(m==='inside'){s=mob?.38:(innerWidth<1060?.5:.62);y=mob?-.15:-.5;ry=Math.PI*1.5+P.inside*Math.PI}
  else if(m==='pour'){const p=P.pour;if(mob){y=.5;s=.48}else{x=VW*.38;y=-.5;s=.78}ry=Math.PI*2.5+p*Math.PI*.7;fill=p<.1?1-p/.1:sm(.32,.7,p);cream=p<.1?1-p/.1:sm(.72,.84,p);lid=p<.08?1-p/.08:sm(.86,.96,p)}
  else if(m==='flavours'||m==='shop'){s=.0001;ry=Math.PI*3.2}
