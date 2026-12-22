@@ -151,12 +151,17 @@ nav.top.hide{transform:translateY(-110%)}
 .cards-head .sec-h{font-size:clamp(56px,10vw,150px);margin:0}
 .cards-head p{max-width:34ch;margin:0;font-size:17px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card{position:relative;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:var(--c);color:var(--k);cursor:pointer;isolation:isolate;box-shadow:0 24px 50px -30px var(--c2)}
+.card{position:relative;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:var(--c);color:var(--k);cursor:pointer;isolation:isolate;transition:transform .6s var(--ease),box-shadow .6s;box-shadow:0 24px 50px -30px var(--c2)}
 .card::after{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 55% at 50% 38%,rgba(255,255,255,.28),transparent 70%),linear-gradient(180deg,transparent 55%,var(--c2))}
+.card:hover{box-shadow:0 40px 70px -30px var(--c2)}
 .card-m{position:relative;aspect-ratio:1/.92;display:grid;place-items:center;padding:4% 3% 0}
-.card-w{position:absolute;z-index:-1;top:9%;left:50%;transform:translateX(-50%);font:400 clamp(72px,8.6vw,138px)/.82 var(--fd);color:rgba(255,255,255,.26);white-space:nowrap;letter-spacing:-.01em}
-.card-m img,.card .ph{width:100%;filter:drop-shadow(0 26px 22px rgba(0,0,0,.22))}
+.card-w{position:absolute;z-index:-1;top:9%;left:50%;transform:translateX(-50%);font:400 clamp(72px,8.6vw,138px)/.82 var(--fd);color:rgba(255,255,255,.26);white-space:nowrap;letter-spacing:-.01em;transition:transform 1s var(--ease)}
+.card:hover .card-w{transform:translateX(-56%)}
+.card-m img,.card .ph{width:100%;filter:drop-shadow(0 26px 22px rgba(0,0,0,.22));transition:transform .9s var(--ease)}
 .card .ph{width:46%;aspect-ratio:3/4;border-radius:30% 30% 22% 22%;background:rgba(255,255,255,.3)}
+.card:nth-child(3n+1):hover .card-m img{transform:translateY(-4%) rotate(-4deg) scale(1.05)}
+.card:nth-child(3n+2):hover .card-m img{transform:translateY(-6%) scale(1.07)}
+.card:nth-child(3n):hover .card-m img{transform:translateY(-4%) rotate(4deg) scale(1.05)}
 .card-b{padding:4px clamp(18px,2vw,26px) clamp(18px,2vw,24px);display:flex;flex-direction:column;flex:1}
 .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .card-k{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
