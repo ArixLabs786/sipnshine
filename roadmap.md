@@ -1,5 +1,7 @@
 # Migration tasks
 
+- [x] Verify stationary menu cards, balanced spacing, and horizontal touch scrolling for shop flavour choices at desktop, tablet, and phone widths (layout checks used the non-WebGL fallback).
+
 - [x] Inspect archive and preserve all storefront sections, graphics, fonts, sizes and cart interactions.
 - [x] Create private Lovable Cloud account and demo-order storage.
 - [x] Verify desktop/mobile storefront, flavour switching, cart totals, signup access, pricing tests and clean build.

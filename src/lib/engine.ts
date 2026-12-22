@@ -527,7 +527,6 @@ hero.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math
 
 /* cards */
 $('#cards').addEventListener('click',e=>{const ad=e.target.closest('[data-add]');if(ad){openSizePop(+ad.dataset.add,ad);return}const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i;scrollToEl('#hero',()=>go(i))});
-if(FINE&&!RM)$$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1000px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-8px)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})});
 
 /* shop + cart */
 const unit=()=>F[cur].price+SIZES[st.size].add;
@@ -815,8 +814,6 @@ function setupScroll(){
  gsap.to('#bwrap',{opacity:0,y:-80,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
  gsap.to('#hero .h-left > *,#hero .h-right,#hero .h-bot,#hero .count,#hero .hint',{opacity:0,y:-60,ease:'none',scrollTrigger:{trigger:'#hero',start:'20% top',end:'90% top',scrub:true}});
  if(!RM){
-  gsap.from('.card',{y:120,opacity:0,rotate:(i)=>[-4,3,-2,4,-3,2][i%6],stagger:.1,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#cards',start:'top 85%'}});
-  gsap.from('.cards-head > *',{y:60,opacity:0,stagger:.1,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.cards-head',start:'top 85%'}});
   gsap.from('.shop-m',{scale:.94,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#shop',start:'top 75%'}});
   gsap.from('.shop-g > div:last-child > *',{y:40,opacity:0,stagger:.06,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#shop',start:'top 70%'}});
   gsap.from('.fin-top span',{yPercent:100,opacity:0,stagger:.15,duration:1.1,ease:'power4.out',scrollTrigger:{trigger:'#finale',start:'top 70%'}});

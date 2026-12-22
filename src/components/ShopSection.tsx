@@ -7,7 +7,7 @@ const ShopSection = () => (
         <div>
           <p className="sec-k"><i></i>Order</p>
           <h2 className="sec-h" id="shopH">Shop your favourite</h2>
-          <div className="fpick" id="fpick" role="group" aria-label="Flavour"></div>
+          <div className="fpick" id="fpick" role="group" aria-label="Flavour" data-lenis-prevent=""></div>
           <h3 className="fname" data-f="name">Strawberry Cloud</h3>
           <p className="desc" data-f="desc" style={{ display: "block" }}></p>
           <fieldset className="sizes" id="sizes"><legend>Size</legend></fieldset>
