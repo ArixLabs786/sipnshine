@@ -834,7 +834,7 @@ function setupScroll(){
    });
   });
   gsap.from('.shop-m',{scale:.94,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#shop',start:'top 75%'}});
-  gsap.from('.shop-g > div:last-child > *',{y:40,opacity:0,stagger:.06,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#shop',start:'top 70%'}});
+  gsap.from('.shop-head > *, .shop-body > *',{y:40,opacity:0,stagger:.06,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#shop',start:'top 70%'}});
   gsap.from('.fin-top span',{yPercent:100,opacity:0,stagger:.15,duration:1.1,ease:'power4.out',scrollTrigger:{trigger:'#finale',start:'top 70%'}});
   gsap.from('.fin-bot > *',{y:60,opacity:0,stagger:.1,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#finale',start:'top 40%'}});
   gsap.fromTo('.marq div',{x:0},{x:-300,ease:'none',scrollTrigger:{trigger:'.marq',start:'top bottom',end:'bottom top',scrub:true}});

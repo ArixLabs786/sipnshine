@@ -1257,8 +1257,20 @@ nav.top.hide {
 .shop-g {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 64px);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "media head" "media body";
+  column-gap: clamp(24px, 4vw, 64px);
+  row-gap: 0;
   align-items: stretch;
+}
+.shop-head {
+  grid-area: head;
+}
+.shop-m {
+  grid-area: media;
+}
+.shop-body {
+  grid-area: body;
 }
 .shop-m {
   position: relative;
@@ -1429,6 +1441,11 @@ nav.top.hide {
 @media (max-width: 900px) {
   .shop-g {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "head" "media" "body";
+  }
+  .shop-m {
+    margin-bottom: clamp(24px, 4vw, 64px);
   }
   .shop-m {
     min-height: 0;
