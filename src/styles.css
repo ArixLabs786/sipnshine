@@ -180,8 +180,7 @@ nav.top.hide{transform:translateY(-110%)}
 @media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr);gap:16px}.card-w{font-size:25vw}.card-n{font-size:28px}}
 .marq{overflow:hidden;margin-top:var(--cards-spacing);border-block:2px solid var(--dk);padding:14px 0}
 .marq div{display:flex;width:max-content;animation:mq 28s linear infinite}
-.marq span{font:400 clamp(44px,6vw,90px)/1 var(--fd);padding-right:40px;white-space:nowrap;color:transparent;}
-.marq span:nth-child(odd){color:var(--dk);}
+.marq span{font:400 clamp(44px,6vw,90px)/1 var(--fd);padding-right:40px;white-space:nowrap;color:var(--dk);}
 @keyframes mq{to{transform:translateX(-50%)}}
 .shop{background:var(--bg);transition:background-color .8s;padding:clamp(72px,9vw,120px) 0}
 .shop-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:stretch}
