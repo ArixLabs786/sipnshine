@@ -528,10 +528,11 @@ hero.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math
 /* cards */
 $('#cards').addEventListener('click',e=>{const ad=e.target.closest('[data-add]');if(ad){openSizePop(+ad.dataset.add,ad);return}const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i;scrollToEl('#hero',()=>go(i))});
 
-if(FINE&&!RM)$$('.card').forEach(c=>{
+if(FINE)$$('.card').forEach(c=>{
  const reset=()=>c.style.removeProperty('--card-tilt');
+ c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')c.classList.add('has-hovered')});
  c.addEventListener('pointermove',e=>{
-  if(e.pointerType!=='mouse'||!c.matches(':hover'))return;
+  if(RM||e.pointerType!=='mouse'||!c.matches(':hover'))return;
   const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
   c.style.setProperty('--card-tilt',`perspective(1000px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-8px)`);
  });
